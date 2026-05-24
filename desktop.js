@@ -449,9 +449,29 @@
       item.addEventListener('click', () => {
         chatItems.forEach(i => i.classList.remove('active'));
         item.classList.add('active');
-        renderChat(item.textContent.trim());
+        const name = item.textContent.trim();
+        renderChat(name);
+        // sync mobile nav
+        document.querySelectorAll('.claude-mobile-nav-item').forEach(n => {
+          n.classList.toggle('active', n.dataset.chat === name);
+        });
       });
     });
+
+    // Mobile nav buttons
+    document.querySelectorAll('.claude-mobile-nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.chat;
+        document.querySelectorAll('.claude-mobile-nav-item').forEach(n => n.classList.remove('active'));
+        btn.classList.add('active');
+        renderChat(name);
+        // sync sidebar
+        chatItems.forEach(i => {
+          i.classList.toggle('active', i.textContent.trim() === name);
+        });
+      });
+    });
+
     renderChat('Tell me about your journey');
   }
 
